@@ -1,0 +1,22 @@
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        
+        int curruntsum=0;
+        int maxsum=INT_MIN;
+
+        for(int i=0;i<nums.size();i++)
+        {
+            curruntsum+=nums[i];
+            maxsum=max(curruntsum,maxsum);
+
+            if(curruntsum<0)
+            {
+                curruntsum=0;
+            }
+        }
+
+        return maxsum;
+        
+    }
+};
