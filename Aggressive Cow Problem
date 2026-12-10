@@ -23,6 +23,7 @@ bool ispossible(vector<int> &arr,int n,int c,int minalloweddist)
     }
     return false;
 }
+
 int getdistance(vector<int> &arr,int n,int c)
 {
    
