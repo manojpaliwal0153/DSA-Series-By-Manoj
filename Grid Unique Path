@@ -1,0 +1,14 @@
+Leetcode -> 62  Grid Unique Path
+
+class Solution {
+public:
+    int uniquePaths(int m, int n) {
+        long long ans =1;
+        for(int i=1;i<=n-1;i++)
+        {
+            ans=ans*(m+i-1)/i;
+        }
+        return (int)ans; 
+        
+    }
+};
