@@ -1,0 +1,25 @@
+Leetcode -> 9  Palindrome Number
+
+class Solution {
+public:
+    bool isPalindrome(int x) {
+      long long ans=0;
+        int k=x;
+        while(x>0)
+        {
+            int mod=x%10;
+            ans=ans*10+mod;
+            x=x/10;
+        }
+
+        if(ans==k)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+        
+    }
+};
