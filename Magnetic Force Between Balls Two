@@ -1,0 +1,42 @@
+Leetcode -> 1552   Magnetic Force Between Balls Two 
+
+class Solution {
+public:
+    bool available(vector<int>& nums, int m,int n,int minallowed)
+    {
+        int basket=1;
+        int lastposition=nums[0];
+        for(int i=1;i<n;i++)
+        {
+            if(nums[i]-lastposition>=minallowed)
+            {
+                basket++;
+                lastposition=nums[i];
+            }
+            if(basket==m)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    int maxDistance(vector<int>& nums, int m) {
+        int n=nums.size();
+        sort(nums.begin(),nums.end());
+        int st=1,end=nums[n-1]-nums[0],ans=-1;
+        while(st<=end)
+        {
+            int mid=st+(end-st)/2;
+            if(available(nums,m,n,mid))
+            {
+                ans=mid;
+                st=mid+1;
+            }
+            else
+            {
+                end=mid-1;
+            }
+        }
+        return ans;
+    }
+};
