@@ -1,0 +1,29 @@
+Leetcode -> 27  Remove Element 
+
+class Solution {
+public:
+    int removeElement(vector<int>& nums, int val) {
+        int st=0;
+        int end=nums.size()-1;
+        while(st<=end)
+        {
+            if(nums[st]==val && nums[end]!=val)
+            {
+                swap(nums[st],nums[end]);
+                st++;
+                end--;
+                nums.pop_back();
+            }
+            else if(nums[st]==val && nums[end]==val)
+            {
+                nums.pop_back();
+                end--;
+            }
+            else
+            {
+                st++;
+            }
+        }
+        return nums.size();
+    }
+};
