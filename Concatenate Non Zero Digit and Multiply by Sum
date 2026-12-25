@@ -1,0 +1,29 @@
+Leetcode-> 3754 Concatenate Non Zero Digit and Multiply by Sum
+
+class Solution {
+public:
+    long long sumAndMultiply(int n) {
+        int ans=0;
+        int count=0;
+        long long result=0;
+        while(n>0)
+        {
+            int rem=n%10;
+            ans=ans*10+rem;
+            n=n/10;
+        }
+
+        while(ans>0)
+        {
+            int rem2=ans%10;
+            if(rem2!=0)
+            {
+              result=result*10+rem2;
+              count=count+rem2;
+            }
+            ans=ans/10;
+        }
+        return result*count;
+        
+    }
+};
