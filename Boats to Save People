@@ -1,0 +1,29 @@
+Leetcode -> 881  Boats to Save People
+
+class Solution {
+public:
+    int numRescueBoats(vector<int>& people, int limit) {
+       sort(people.begin(),people.end());
+       int st=0;
+       int end=people.size()-1;
+       int sum=0;
+       int count=0;
+
+       while(st<=end)
+       {
+        sum=people[st]+people[end];
+        if(sum>limit)
+        {
+            end--;
+            count++;
+        }
+        else 
+        {
+            st++;
+            end--;
+            count++;
+        }
+       }
+       return count;
+    }
+};
