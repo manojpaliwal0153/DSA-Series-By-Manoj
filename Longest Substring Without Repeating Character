@@ -1,0 +1,22 @@
+Leetcode-> 3   Longest Substring Without Repeating Character
+
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        unordered_map<char,int> mp;
+        int st=0;
+        int curr_size=0;
+        int max_lenght=0;
+        for(int i=0;i<s.size();i++)
+        {
+           if(mp.find(s[i])!=mp.end())
+           {
+            st=max(st,mp[s[i]]+1);
+           }
+           mp[s[i]]=i;
+           curr_size=i-st+1;
+           max_lenght=max(max_lenght,curr_size);
+        }
+        return max_lenght;
+    }
+};
