@@ -1,0 +1,30 @@
+Leetcode -> 3876  Sum of GCD of Formed Pair
+
+class Solution {
+public:
+    long long gcdSum(vector<int>& nums) {
+        vector<int> prefixgcd;
+        int n=nums.size();
+        int premax=INT_MIN;
+        long long ans=0;
+        for(int i=0;i<n;i++)
+        {
+            premax=max(premax,nums[i]);
+            prefixgcd.push_back(gcd(premax,nums[i]));
+        }
+
+        sort(prefixgcd.begin(),prefixgcd.end());
+        
+        int st=0;
+        int end=prefixgcd.size()-1;
+        while(st<end)
+        {
+            ans+=gcd(prefixgcd[st],prefixgcd[end]);
+            st++;
+            end--;
+        }
+        
+        
+        return ans;
+    }
+};
